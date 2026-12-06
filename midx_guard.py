@@ -42,7 +42,7 @@ def _hash(path):
 def verify():
     # No Termux prefix, home directory, VPS provider or installation path lock.
     manifest = json.loads((ROOT / 'manifest.json').read_text(encoding='utf-8'))
-    if not isinstance(manifest, dict) or manifest.get('format') != 'tdxblack-cython-native-v1':
+    if not isinstance(manifest, dict) or manifest.get('format') != 'midx-cython-native-v1':
         raise RuntimeError('Unsupported compiled manifest. Rebuild from source here.')
     abi = manifest.get('abi')
     if not isinstance(abi, dict):
